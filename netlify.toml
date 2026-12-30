@@ -1,0 +1,36 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/meditation-timer"
+  to = "/timer/"
+  status = 301
+[[redirects]]
+  from = "/blog/6apc5e55pm6vimgr926zbtplpeov52"
+  to = "/corsi/bodhisattvacaryavatara/"
+  status = 301
+[[redirects]]
+  from = "/blog/la-liberazione-nel-palmo-della-tua-mano-a2zdl"
+  to = "/corsi/la-liberazione-nel-palmo-della-tua-mano/"
+  status = 301
+[[redirects]]
+  from = "/blog/praticare-la-meditazione-un-incontro-settimanale-per-conoscere-la-propria-mente"
+  to = "/corsi/praticare-la-meditazione/"
+  status = 301
+[[redirects]]
+  from = "/blog/*"
+  to = "/corsi/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

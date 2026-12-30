@@ -1,0 +1,91 @@
+media:
+  input: src/img
+  output: /img
+settings:
+  content:
+    merge: true
+components:
+  informazioni:
+    label: Informazioni nel riquadro giallo
+    type: object
+    list: true
+    fields:
+      - { name: voce, label: Voce (es. Quota), type: string }
+      - { name: testo, label: Testo, type: text }
+  pulsanti:
+    label: Pulsanti
+    type: object
+    list: true
+    fields:
+      - { name: testo, label: Testo del pulsante, type: string }
+      - { name: link, label: Link completo (https://...), type: string }
+content:
+  - name: eventi
+    label: Eventi
+    type: collection
+    path: src/eventi
+    filename: '{primary}.md'
+    view:
+      primary: titolo
+      fields: [titolo, inizio, visibile]
+      sort: [inizio, titolo]
+      default: { sort: inizio, order: desc }
+    fields:
+      - { name: titolo, label: Titolo, type: string, required: true }
+      - { name: inizio, label: Primo giorno, type: date, required: true }
+      - { name: fine, label: Ultimo giorno, type: date, required: true }
+      - { name: breve, label: Descrizione breve, type: text, required: true }
+      - { name: luogo, label: Luogo completo, type: string, required: true }
+      - { name: luogo_breve, label: Luogo in breve (es. Pomaia (PI)), type: string }
+      - { name: immagine, label: Immagine, type: image, required: true }
+      - { name: body, label: Programma, type: rich-text }
+      - { name: informazioni, component: informazioni }
+      - { name: pulsanti, component: pulsanti }
+      - { name: visibile, label: Visibile sul sito, type: boolean, default: true }
+  - name: corsi
+    label: Corsi
+    type: collection
+    path: src/corsi
+    filename: '{primary}.md'
+    view:
+      primary: titolo
+      fields: [titolo, quando, riprende, visibile]
+      sort: [ordine, titolo]
+      default: { sort: ordine, order: asc }
+    fields:
+      - { name: titolo, label: Titolo, type: string, required: true }
+      - { name: quando, label: 'Quando (es. Lunedì, 17:00–17:45)', type: string, required: true }
+      - { name: dove, label: Dove, type: string, required: true }
+      - { name: breve, label: Descrizione breve, type: text, required: true }
+      - { name: riprende, label: In pausa fino al (vuoto se il corso è attivo), type: date }
+      - { name: motivo_pausa, label: Motivo della pausa (es. In pausa natalizia), type: string }
+      - { name: immagine, label: Immagine, type: image, required: true }
+      - { name: descrizione_immagine, label: Descrizione dell'immagine per chi non vede, type: string }
+      - { name: body, label: Testo, type: rich-text }
+      - { name: informazioni, component: informazioni }
+      - { name: pulsanti, component: pulsanti }
+      - { name: ordine, label: Posizione (1 = primo), type: number }
+      - { name: visibile, label: Visibile sul sito, type: boolean, default: true }
+  - name: biografia
+    label: Ven. Ani Ciampa Tashi
+    type: file
+    path: src/ven-ani-ciampa-tashi.md
+    fields:
+      - { name: title, label: Titolo, type: string }
+      - { name: body, label: Testo, type: rich-text }
+  - name: privacy
+    label: Informativa privacy
+    type: file
+    path: src/privacy.md
+    fields:
+      - { name: title, label: Titolo, type: string }
+      - { name: body, label: Testo, type: rich-text }
+  - name: sito
+    label: Testi della home
+    type: file
+    path: src/_data/sito.json
+    fields:
+      - { name: titolo, label: Titolo grande, type: string }
+      - { name: testo, label: Testo sotto il titolo, type: text }
+      - { name: biografia_breve, label: Presentazione breve, type: text }
+      - { name: youtube, label: Link YouTube, type: string }
