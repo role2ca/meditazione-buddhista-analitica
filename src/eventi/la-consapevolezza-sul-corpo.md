@@ -29,7 +29,7 @@ visibile: true
 
 ### Venerdì 5 e sabato 6
 
-Sveglia alle 6:45, meditazione seduta e camminata. Insegnamenti 9:15–10:15, domande e risposte 16:00–17:15, sessione serale alle 20:30
+Sveglia alle 6:45, meditazione seduta e camminata. Insegnamenti 9:15-10:15, domande e risposte 16:00-17:15, sessione serale alle 20:30
 
 ### Domenica 7
 
