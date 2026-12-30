@@ -2,8 +2,6 @@
 layout: pagina.njk
 title: Informativa sulla privacy
 ---
-**Bozza da completare e far verificare prima della pubblicazione.**
-
 ## Chi tratta i dati
 
 Titolare del trattamento: Angela Maganzini. Contatto: [aniciampatashi@gmail.com](mailto:aniciampatashi@gmail.com).
