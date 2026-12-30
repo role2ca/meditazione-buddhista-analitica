@@ -10,7 +10,7 @@ informazioni:
   - voce: Partecipazione
     testo: Solo in presenza
   - voce: Quota
-    testo: 60 € di partecipazione, più 15 € a pasto
+    testo: 60 € di partecipazione
   - voce: Alloggio
     testo: Verifica la disponibilità sul sito dell'Istituto
   - voce: Iscrizioni
