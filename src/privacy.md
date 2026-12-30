@@ -6,7 +6,7 @@ title: Informativa sulla privacy
 
 ## Chi tratta i dati
 
-Titolare del trattamento: ______ (nome della persona o dell'associazione). Contatto: ______ (indirizzo email).
+Titolare del trattamento: Angela Maganzini. Contatto: [aniciampatashi@gmail.com](mailto:aniciampatashi@gmail.com).
 
 ## Quali dati raccogliamo e perché
 
@@ -20,7 +20,7 @@ I dati sono accessibili solo a chi organizza i gruppi. Il sito e il modulo sono 
 
 ## Per quanto tempo
 
-Conserviamo i dati per ______ (periodo), poi li cancelliamo.
+Conserviamo i dati per 3 mesi, poi li cancelliamo.
 
 ## I tuoi diritti
 
