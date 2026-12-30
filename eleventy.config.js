@@ -18,7 +18,7 @@ export default function (c) {
     b = b || a;
     const g = d => +iso(d).slice(8), m = d => dire(d, { month: 'long' });
     if (iso(a) === iso(b)) return `${g(a)} ${m(a)}`;
-    return iso(a).slice(0, 7) === iso(b).slice(0, 7) ? `${g(a)}–${g(b)} ${m(a)}` : `${g(a)} ${m(a)} – ${g(b)} ${m(b)}`;
+    return iso(a).slice(0, 7) === iso(b).slice(0, 7) ? `dal ${g(a)} al ${g(b)} ${m(a)}` : `dal ${g(a)} ${m(a)} al ${g(b)} ${m(b)}`;
   });
   c.addFilter('prossimi', l => l.filter(e => iso(e.data.fine || e.data.inizio) >= oggi()));
   const visibili = l => l.filter(e => e.data.visibile !== false);
