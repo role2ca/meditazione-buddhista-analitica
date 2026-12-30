@@ -1,0 +1,1 @@
+<div class="box"><dl>{{ voci | safe }}{% for i in informazioni %}<dt>{{ i.voce }}</dt><dd>{{ i.testo | escape | replace("\n", "<br>") | safe }}</dd>{% endfor %}</dl>{% if pulsanti and pulsanti.length %}<div class="row">{% for b in pulsanti %}<a class="btn{% if not loop.first %} alt{% endif %}" href="{{ b.link }}">{{ b.testo }}</a>{% endfor %}</div>{% endif %}</div>

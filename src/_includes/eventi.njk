@@ -1,0 +1,8 @@
+{%- set prossimi = collections.eventi | prossimi %}
+<div data-eventi>
+{% for e in prossimi %}{% set d = e.data %}
+<article class="ev" data-grande data-fine="{{ (d.fine or d.inizio) | iso }}"{% if not loop.first %} hidden{% endif %}><figure>{% if d.immagine %}<img src="{{ d.immagine }}" alt="">{% endif %}<div class="data">{{ d.inizio | periodo(d.fine) }}<small>{{ d.inizio | anno }}</small></div></figure><div><h3>{{ d.titolo }}</h3><p>{{ d.breve }}</p><p>{{ d.luogo }}</p><div class="row"><a class="btn" href="{{ e.url }}">Programma e iscrizione</a></div></div></article>
+{% endfor %}
+<ul class="poi">{% for e in prossimi %}{% set d = e.data %}<li data-riga data-fine="{{ (d.fine or d.inizio) | iso }}"{% if loop.first %} hidden{% endif %}><b>{{ d.inizio | periodo(d.fine) }}</b><a href="{{ e.url }}"><strong>{{ d.titolo }}</strong></a><span>{{ d.luogo_breve or d.luogo }}</span></li>{% endfor %}</ul>
+<p class="sub" data-vuoto{% if prossimi | length %} hidden{% endif %}>Non ci sono eventi in programma al momento.</p>
+</div>

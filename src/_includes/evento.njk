@@ -1,0 +1,9 @@
+---
+layout: base.njk
+sezione: eventi
+---
+{% if immagine %}<img class="testa" src="{{ immagine }}" alt="" sizes="100vw">{% endif %}
+<div class="band"><div class="in"><h1>{{ titolo }}</h1><p class="sub">{{ inizio | periodo(fine) }} {{ inizio | anno }}. {{ breve }}</p>
+<div class="det"><div class="testo">{% if content | trim %}{{ content | safe }}{% else %}<p>Il programma dettagliato non è ancora disponibile.</p>{% endif %}</div>
+{% set voci %}<dt>Dove</dt><dd>{{ luogo }}</dd>{% endset %}{% include "scheda.njk" %}</div>
+<p class="torna"><a href="/eventi/">Tutti gli eventi</a></p></div></div>

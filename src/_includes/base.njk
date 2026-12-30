@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{%- set t = (title or titolo) %}
+<title>{% if t %}{{ t }} | {% endif %}{{ sito.nome }}</title>
+<meta name="description" content="{{ descrizione or breve or sito.testo }}">
+<link rel="canonical" href="{{ sito.url }}{{ page.url }}">
+<meta property="og:title" content="{{ t or sito.nome }}"><meta property="og:description" content="{{ descrizione or breve or sito.testo }}"><meta property="og:image" content="{{ sito.url }}{{ immagine or '/img/hero.webp' }}"><meta property="og:type" content="website">
+{%- if noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="/assets/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css"></head><body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header><div class="in"><a class="logo" href="/">{{ sito.nome }}</a>
+<nav aria-label="Menu principale">
+{%- for v in [['/','Home','home'],['/eventi/','Eventi','eventi'],['/corsi/','Corsi','corsi'],['/ven-ani-ciampa-tashi/','Ven. Ani Ciampa Tashi','bio']] %}<a href="{{ v[0] }}"{% if sezione == v[2] %} aria-current="page"{% endif %}><span>{{ v[1] }}</span></a>{% endfor -%}
+</nav></div></header>
+<main id="contenuto">{{ content | safe }}</main>
+<footer class="band"><div class="in"><h3>{{ sito.nome }}</h3><div class="row"><a href="/eventi/">Eventi</a><a href="/corsi/">Corsi</a><a href="/timer/">Timer di meditazione</a><a href="{{ sito.youtube }}">YouTube</a><a href="/privacy/">Privacy</a></div></div></footer>
+<script src="/assets/date.js" defer></script>
+</body></html>

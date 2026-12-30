@@ -1,0 +1,16 @@
+---
+layout: base.njk
+sezione: home
+---
+<div class="band hero"><div><h1>{{ sito.titolo }}</h1><p>{{ sito.testo }}</p><a class="btn" href="/corsi/">Vedi i corsi</a></div></div>
+<div class="band"><div class="in"><h2>Prossimi eventi</h2>{% include "eventi.njk" %}</div></div>
+<div class="band corsi"><div class="in"><h2>Corsi attivi e incontri periodici</h2>{% include "corsi.njk" %}</div></div>
+<div class="chi"><img src="/img/tashi-giardino.webp" alt="Ani Ciampa Tashi seduta sull'erba davanti a una buganvillea in fiore"><div><h2>Ven. Ani Ciampa Tashi</h2><p>{{ sito.biografia_breve }}</p><a class="btn" href="/ven-ani-ciampa-tashi/">Leggi la biografia</a></div></div>
+<div class="band mod" id="iscrizione"><form name="iscrizione" method="POST" action="/grazie/" data-netlify="true" netlify-honeypot="sito-web"><h2>Iscriviti ai nostri gruppi di meditazione</h2><p>Tutti i campi sono obbligatori, tranne gli aggiornamenti.</p>
+<p class="trappola" aria-hidden="true"><label>Lascia vuoto questo campo<input name="sito-web" tabindex="-1" autocomplete="off"></label></p>
+<label class="m">Nome<input name="nome" autocomplete="given-name" required></label><label class="m">Cognome<input name="cognome" autocomplete="family-name" required></label>
+<label>Località<input name="localita" autocomplete="address-level2" required></label>
+<label class="m">E-mail<input name="email" type="email" autocomplete="email" required></label><label class="m">Telefono<input name="telefono" type="tel" autocomplete="tel" placeholder="+39" required></label>
+<label class="c"><input name="aggiornamenti" type="checkbox" value="sì"><span>Voglio ricevere aggiornamenti sulle ultime novità</span></label>
+<label class="c"><input name="consenso-privacy" type="checkbox" value="sì" required><span>Ho letto l'<a href="/privacy/">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per gestire l'iscrizione</span></label>
+<div><button class="btn">Invia</button></div></form></div>

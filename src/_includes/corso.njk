@@ -1,0 +1,7 @@
+---
+layout: base.njk
+sezione: corsi
+---
+<div class="band"><div class="in"><h1>{{ titolo }}</h1><div class="det"><div class="testo">{% if riprende | inPausa %}<p class="pausa" data-riprende="{{ riprende | iso }}">{{ motivo_pausa or 'In pausa' }}, si riprende {{ riprende | giornoEsteso }}</p>{% endif %}{% if immagine %}<img class="foto" src="{{ immagine }}" alt="{{ descrizione_immagine }}">{% endif %}{{ content | safe }}</div>
+{% set voci %}<dt>Quando</dt><dd>{{ quando }}</dd><dt>Dove</dt><dd>{{ dove }}</dd>{% endset %}{% include "scheda.njk" %}</div>
+<p class="torna"><a href="/corsi/">Tutti i corsi</a></p></div></div>
